@@ -15,6 +15,7 @@ import { Route as AdmissionsRouteImport } from './routes/admissions'
 import { Route as BrochureRouteImport } from './routes/brochure'
 import { Route as CampusRouteImport } from './routes/campus'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FlyerRouteImport } from './routes/flyer'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as ProgramsRouteImport } from './routes/programs'
 import { Route as TeamRouteImport } from './routes/team'
@@ -50,6 +51,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FlyerRoute = FlyerRouteImport.update({
+  id: '/flyer',
+  path: '/flyer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/brochure': typeof BrochureRoute
   '/campus': typeof CampusRoute
   '/contact': typeof ContactRoute
+  '/flyer': typeof FlyerRoute
   '/gallery': typeof GalleryRoute
   '/programs': typeof ProgramsRoute
   '/team': typeof TeamRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/brochure': typeof BrochureRoute
   '/campus': typeof CampusRoute
   '/contact': typeof ContactRoute
+  '/flyer': typeof FlyerRoute
   '/gallery': typeof GalleryRoute
   '/programs': typeof ProgramsRoute
   '/team': typeof TeamRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/brochure': typeof BrochureRoute
   '/campus': typeof CampusRoute
   '/contact': typeof ContactRoute
+  '/flyer': typeof FlyerRoute
   '/gallery': typeof GalleryRoute
   '/programs': typeof ProgramsRoute
   '/team': typeof TeamRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/brochure'
     | '/campus'
     | '/contact'
+    | '/flyer'
     | '/gallery'
     | '/programs'
     | '/team'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/brochure'
     | '/campus'
     | '/contact'
+    | '/flyer'
     | '/gallery'
     | '/programs'
     | '/team'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/brochure'
     | '/campus'
     | '/contact'
+    | '/flyer'
     | '/gallery'
     | '/programs'
     | '/team'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   BrochureRoute: typeof BrochureRoute
   CampusRoute: typeof CampusRoute
   ContactRoute: typeof ContactRoute
+  FlyerRoute: typeof FlyerRoute
   GalleryRoute: typeof GalleryRoute
   ProgramsRoute: typeof ProgramsRoute
   TeamRoute: typeof TeamRoute
@@ -204,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/flyer': {
+      id: '/flyer'
+      path: '/flyer'
+      fullPath: '/flyer'
+      preLoaderRoute: typeof FlyerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gallery': {
       id: '/gallery'
       path: '/gallery'
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   BrochureRoute: BrochureRoute,
   CampusRoute: CampusRoute,
   ContactRoute: ContactRoute,
+  FlyerRoute: FlyerRoute,
   GalleryRoute: GalleryRoute,
   ProgramsRoute: ProgramsRoute,
   TeamRoute: TeamRoute,
