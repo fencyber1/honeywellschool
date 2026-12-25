@@ -129,7 +129,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             </div>
           </div>
         </div>
-        <div className="border-t border-paper/10 px-5 py-5 text-center text-xs text-paper/50">© 2026 Honeywell School · Accra, Ghana</div>
+        <div className="border-t border-paper/10 px-5 py-5 text-center text-xs text-paper/50">© 2026 Honeywell School · Accra, Ghana · Built by <a href="https://wa.me/233208460983" target="_blank" rel="noreferrer" className="font-semibold text-paper/70 underline-offset-4 hover:text-paper hover:underline">FenWeb Ghana</a></div>
       </footer>
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-paper/95 p-3 backdrop-blur-md lg:hidden">
