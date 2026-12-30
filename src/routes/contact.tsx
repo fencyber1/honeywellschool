@@ -1,3 +1,191 @@
-import { createFileRoute, Link } from "@tanstack/react-router"; import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react"; import { ContactForm, PageHero, Section } from "@/components/school-shared"; import { Button } from "@/components/ui/button"; import { JsonLd, faqSchema, seoPage } from "@/lib/seo";
-export const Route=createFileRoute("/contact")({head:()=>seoPage({title:"Contact Admissions — Honeywell School, Accra",description:"Contact Honeywell School in Accra, Ghana — call 024 436 2657 or 055 941 9530, WhatsApp, email, or send an enquiry. Airport Residential Area and Oyarifa branches.",path:"/contact"}),component:Contact});
-function Contact(){return <main><JsonLd data={faqSchema} /><PageHero eyebrow="Contact admissions" title="Let’s talk about what your child needs next." intro="Choose the way that feels easiest — call 024 436 2657 or 055 941 9530, WhatsApp us, or visit either branch in Accra."/><Section eyebrow="Get in touch" title="A helpful answer is one step away."><div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">{[[Phone,"Call","024 436 2657 · 055 941 9530","tel:+233244362657"],[Mail,"Email","honeywellschools@gmail.com","mailto:honeywellschools@gmail.com"],[MessageCircle,"WhatsApp","Chat on WhatsApp — 024 436 2657","https://wa.me/233244362657"],[Clock,"Hours","Mon–Fri · 6:30am–5:30pm","#hours"]].map(([Icon,title,text,href])=>{const I=Icon as typeof Phone;return <a key={title as string} href={href as string} className="rounded-lg border border-ink/10 bg-surface p-6 transition-transform hover:-translate-y-1"><I className="size-6 text-action"/><h2 className="mt-4 text-lg font-black">{title as string}</h2><p className="mt-2 break-words text-sm text-ink-soft">{text as string}</p></a>})}</div><div className="mt-6 flex flex-col items-start justify-between gap-3 border-l-4 border-action bg-surface p-5 sm:flex-row sm:items-center"><div><p className="font-black text-ink">Prefer a printable overview?</p><p className="text-sm text-ink-soft">Our four-page brochure covers programs, admissions, fees and contact details — ready to print or save as PDF.</p></div><Button asChild variant="outline" className="rounded-none border-ink/15"><Link to="/brochure">View brochure <ArrowRight /></Link></Button></div></Section><section className="bg-ink py-16 text-paper"><div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-2"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-action">Enquiry form</p><h2 className="mt-2 text-3xl font-black">How can we help?</h2><p className="mt-4 max-w-lg text-paper/70">Ask about availability, programs, fees, support, or visiting the school.</p><div className="mt-7 grid gap-3 sm:grid-cols-2"><div className="rounded-lg border border-paper/15 bg-paper/10 p-5"><MapPin className="size-5 text-action"/><p className="mt-3 font-bold">Branch 1 — Airport Residential Area</p><p className="mt-1 text-sm text-paper/60">226 Osibisa Close, Off Noi Fetreke Street, Airport Residential Area, Accra</p><p className="mt-1 text-sm text-paper/60">GPS: GA-119-9300</p><a href="tel:+233244362657" className="mt-2 block text-sm font-bold text-paper hover:text-action">024 436 2657</a><Button asChild variant="link" className="mt-2 px-0 text-paper"><a href="https://www.google.com/maps/search/?api=1&query=226+Osibisa+Close+Airport+Residential+Area+Accra" target="_blank" rel="noreferrer">Open directions</a></Button></div><div className="rounded-lg border border-paper/15 bg-paper/10 p-5"><MapPin className="size-5 text-action"/><p className="mt-3 font-bold">Branch 2 — Palm Valley Estates</p><p className="mt-1 text-sm text-paper/60">Oyarifa, Accra, Ghana</p><a href="tel:+233559419530" className="mt-2 block text-sm font-bold text-paper hover:text-action">055 941 9530</a><Button asChild variant="link" className="mt-2 px-0 text-paper"><a href="https://www.google.com/maps/search/?api=1&query=Honeywell+School+Palm+Valley+Estates+Oyarifa" target="_blank" rel="noreferrer">Open directions</a></Button></div></div></div><ContactForm/></div></section><Section eyebrow="Next step" title="Prefer to understand the process first?"><Button asChild className="rounded-none bg-action text-action-foreground"><Link to="/admissions">View admissions steps</Link></Button></Section></main>}
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+
+import {
+  Callout,
+  ContactForm,
+  IconTile,
+  PageHero,
+  Section,
+} from "@/components/school-shared";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { JsonLd, faqSchema, seoPage } from "@/lib/seo";
+
+export const Route = createFileRoute("/contact")({
+  head: () =>
+    seoPage({
+      title: "Contact Admissions — Honeywell School, Accra",
+      description:
+        "Contact Honeywell School in Accra, Ghana — call 024 436 2657 or 055 941 9530, WhatsApp, email, or send an enquiry. Airport Residential Area and Oyarifa branches.",
+      path: "/contact",
+    }),
+  component: Contact,
+});
+
+const methods = [
+  {
+    icon: Phone,
+    title: "Call",
+    text: "024 436 2657 · 055 941 9530",
+    href: "tel:+233244362657",
+  },
+  {
+    icon: Mail,
+    title: "Email",
+    text: "honeywellschools@gmail.com",
+    href: "mailto:honeywellschools@gmail.com",
+  },
+  {
+    icon: MessageCircle,
+    title: "WhatsApp",
+    text: "Chat on WhatsApp — 024 436 2657",
+    href: "https://wa.me/233244362657",
+    external: true,
+  },
+  {
+    icon: Clock,
+    title: "Hours",
+    text: "Mon–Fri · 6:30am–5:30pm",
+  },
+] as const;
+
+const branches = [
+  {
+    name: "Branch 1 — Airport Residential Area",
+    address: "226 Osibisa Close, Off Noi Fetreke Street, Airport Residential Area, Accra",
+    extra: "GPS: GA-119-9300",
+    phone: "024 436 2657",
+    tel: "tel:+233244362657",
+    directions:
+      "https://www.google.com/maps/search/?api=1&query=226+Osibisa+Close+Airport+Residential+Area+Accra",
+  },
+  {
+    name: "Branch 2 — Palm Valley Estates",
+    address: "Oyarifa, Accra, Ghana",
+    phone: "055 941 9530",
+    tel: "tel:+233559419530",
+    directions:
+      "https://www.google.com/maps/search/?api=1&query=Honeywell+School+Palm+Valley+Estates+Oyarifa",
+  },
+] as const;
+
+function Contact() {
+  return (
+    <main id="main-content">
+      <JsonLd data={faqSchema} />
+      <PageHero
+        eyebrow="Contact admissions"
+        title="Let’s talk about what your child needs next."
+        intro="Choose the way that feels easiest — call 024 436 2657 or 055 941 9530, WhatsApp us, or visit either branch in Accra."
+      />
+
+      <Section eyebrow="Get in touch" title="A helpful answer is one step away.">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {methods.map((method) =>
+            "href" in method && method.href ? (
+              <a
+                key={method.title}
+                href={method.href}
+                target={"external" in method && method.external ? "_blank" : undefined}
+                rel={"external" in method && method.external ? "noreferrer" : undefined}
+                className="group block h-full rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                <Card className="h-full transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-accent/40 group-hover:shadow-md">
+                  <CardHeader className="gap-4">
+                    <IconTile icon={method.icon} />
+                    <CardTitle className="text-lg font-extrabold">{method.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="break-words text-sm leading-relaxed text-muted-foreground">
+                      {method.text}
+                    </p>
+                  </CardContent>
+                </Card>
+              </a>
+            ) : (
+              <Card key={method.title} id="hours" className="h-full">
+                <CardHeader className="gap-4">
+                  <IconTile icon={method.icon} />
+                  <CardTitle className="text-lg font-extrabold">{method.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="break-words text-sm leading-relaxed text-muted-foreground">
+                    {method.text}
+                  </p>
+                </CardContent>
+              </Card>
+            ),
+          )}
+        </div>
+
+        <div className="mt-6">
+          <Callout
+            title="Prefer a printable overview?"
+            action={
+              <Button asChild variant="outline" className="w-fit">
+                <Link to="/brochure">
+                  View brochure <ArrowRight />
+                </Link>
+              </Button>
+            }
+          >
+            Our four-page brochure covers programs, admissions, fees and contact details — ready to
+            print or save as PDF.
+          </Callout>
+        </div>
+      </Section>
+
+      <Section dark eyebrow="Enquiry form" title="How can we help?">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
+          <div className="flex flex-col gap-6">
+            <p className="max-w-lg leading-relaxed text-muted-foreground">
+              Ask about availability, programs, fees, support, or visiting the school.
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {branches.map((branch) => (
+                <Card key={branch.name} className="h-full bg-card/80">
+                  <CardHeader className="gap-3">
+                    <IconTile icon={MapPin} />
+                    <CardTitle className="text-base font-extrabold leading-snug">
+                      {branch.name}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex flex-col gap-3 text-sm text-muted-foreground">
+                    <p className="leading-relaxed">{branch.address}</p>
+                    {"extra" in branch && branch.extra ? <p>{branch.extra}</p> : null}
+                    <a
+                      href={branch.tel}
+                      className="font-bold text-foreground transition-colors hover:text-highlight"
+                    >
+                      {branch.phone}
+                    </a>
+                    <Button asChild variant="link" className="h-auto w-fit px-0 text-highlight">
+                      <a href={branch.directions} target="_blank" rel="noreferrer">
+                        Open directions <ArrowRight />
+                      </a>
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+          <ContactForm />
+        </div>
+      </Section>
+
+      <Section eyebrow="Next step" title="Prefer to understand the process first?">
+        <Button asChild>
+          <Link to="/admissions">
+            View admissions steps <ArrowRight />
+          </Link>
+        </Button>
+      </Section>
+    </main>
+  );
+}
